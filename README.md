@@ -1,4 +1,4 @@
-# Frontend Case Study 
+# Frontend Case Study
 
 A full-stack registration and user-details flow built with React, Express, and SQLite.
 
@@ -49,7 +49,7 @@ my-app/
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 18 or newer (recommended)
 - npm
 
 ## Setup
@@ -84,7 +84,7 @@ Variable descriptions:
 - `PORT`: Express server port. It defaults to `5000`.
 - `JWT_SECRET`: Secret used to sign and verify login tokens. Keep this private.
 - `CLIENT_ORIGIN`: React application origin allowed by CORS. It defaults to `http://localhost:3000`.
-- `DB_PATH`: SQLite database path relative to `server/config`. It defaults to `../database.sqlite`, which creates `server/database.sqlite`.
+- `DB_PATH`: SQLite database path. Relative values are resolved from `server/config/`, so `./database.sqlite` creates `server/database.sqlite`. It defaults to `./database.sqlite`.
 
 ### Frontend environment
 
@@ -135,7 +135,9 @@ npm run dev
 5. Review the submitted details and the sample user table.
 6. Complete the flow on the thank-you page.
 
-The current step is kept in session storage. Refreshing the browser does not remove the flow while the session remains active.
+The current step is kept in the browser's session storage. Refreshing the browser preserves the flow in the current tab until the session is closed or the user logs out. The JWT also expires after two hours.
+
+The welcome page loads sample users from JSONPlaceholder, so an internet connection is required for that table.
 
 ## API Endpoints
 
